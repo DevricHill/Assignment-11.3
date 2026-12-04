@@ -19,7 +19,7 @@ namespace Assignment_11._3
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddOpenApi();
             builder.Services.AddSwaggerGen();
-            builder.Services.AddDbContext<FoodContext>(options => options.UseSqlite("Data Source = food.db"));
+            builder.Services.AddDbContext<FoodContext>(options => options.UseSqlite(connectionString));
 
             var app = builder.Build();
 
