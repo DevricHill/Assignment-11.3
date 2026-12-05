@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Assignment_11._3.Model;
 using Assignment_11._3.Data;
+using Assignment_11._3.Dtos;
 
 [Route("api/[controller]")]
 [ApiController]
@@ -65,11 +66,19 @@ public class FoodsController : ControllerBase
         return NoContent();
     }
 
-    // POST: api/Food
-    // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
+    // POST: api/Foods
     [HttpPost]
-    public async Task<ActionResult<Food>> PostFood(Food food)
+    public async Task<ActionResult<Food>> PostFood(CreateFoodRequest request)
     {
+        var food = new Food
+        {
+            Name = request.Name,
+            Department = request.Department,
+            Quantity = request.Quantity,
+            TimeExpiring = request.TimeExpiring,
+            TimeCreate = DateOnly.FromDateTime(DateTime.UtcNow)
+        };
+
         _context.Foods.Add(food);
         await _context.SaveChangesAsync();
 
